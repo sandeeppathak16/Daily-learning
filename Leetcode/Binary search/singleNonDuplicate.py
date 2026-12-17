@@ -9,6 +9,10 @@ class Solution:
 
 
 class Solution:
+    # whole idea here is the befor the singel element pairs
+    # start at even indices 
+    # after the single element this patterns shilfs pairs start
+    # at odd indices 
     def singleNonDuplicate(self, nums: List[int]) -> int:
 
         l = 0

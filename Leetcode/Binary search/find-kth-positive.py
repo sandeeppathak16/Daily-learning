@@ -11,6 +11,7 @@ def find_kth_positive(arr, k):
     while l <= r:
         m = (l + r) // 2
 
+        # how many number are missing till m
         missing = arr[m] - (m + 1)
 
         if missing < k:
