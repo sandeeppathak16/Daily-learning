@@ -4,12 +4,16 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 from testcase import run_tests
 
 
+
 def aggressive_cows(nums, k):
     nums.sort()
 
+    # Search for the maximum minimum distance
     l = 1
     r = nums[-1] - nums[0]
 
+    # Check whether we can place k cows
+    # with at least the given distance
     def can_place(distance):
         cows = 1
         last = nums[0]
@@ -25,11 +29,15 @@ def aggressive_cows(nums, k):
         m = (l + r) // 2
 
         if can_place(m):
+            # Valid distance: try a larger one
             l = m + 1
         else:
+            # Invalid distance: try a smaller one
             r = m - 1
 
+    # Last valid distance
     return r
+
 
 test_cases = [
     # Basic examples

@@ -12,6 +12,8 @@ def search_matrix(matrix, target):
     while l <= r:
         m = (l + r) // 2
 
+        # m // cols → row index
+        # m % cols → column index
         val = matrix[m // cols][m % cols]
 
         if val == target:
