@@ -11,3 +11,32 @@ def myPow(x: float, n: int) -> float:
     if n < 0:
         return 1 / helper(-n)
     return helper(n)
+
+
+
+
+# impl Solution {
+#     pub fn my_pow(x: f64, n: i32) -> f64 {
+#         fn helper(x: f64, n: i64) -> f64 {
+#             if n == 0 {
+#                 return 1.0;
+#             }
+
+#             let half = helper(x, n / 2);
+
+#             if n % 2 == 0 {
+#                 half * half
+#             } else {
+#                 half * half * x
+#             }
+#         }
+
+#         let n = n as i64;
+
+#         if n < 0 {
+#             1.0 / helper(x, -n)
+#         } else {
+#             helper(x, n)
+#         }
+#     }
+# }
