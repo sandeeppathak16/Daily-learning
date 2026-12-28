@@ -27,3 +27,47 @@ class Solution:
         ans = []
         helper(0, [])
         return ans
+
+
+
+# impl Solution {
+#     pub fn letter_combinations(digits: String) -> Vec<String> {
+
+#         let mapp = [
+#             "abc", "def", "ghi", "jkl",
+#             "mno", "pqrs", "tuv", "wxyz"
+#         ];
+
+#         fn helper(
+#             i: usize,
+#             subset: &mut String,
+#             digits: &[u8],
+#             mapp: &[&str],
+#             ans: &mut Vec<String>,
+#         ) {
+#             if subset.len() == digits.len() {
+#                 if !subset.is_empty() {
+#                     ans.push(subset.clone());
+#                 }
+#                 return;
+#             }
+
+#             let idx = (digits[i] - b'2') as usize;
+
+#             for c in mapp[idx].chars() {
+#                 subset.push(c);
+
+#                 helper(i + 1, subset, digits, mapp, ans);
+
+#                 subset.pop();
+#             }
+#         }
+
+#         let mut ans: Vec<String> = Vec::new();
+#         let mut subset = String::new();
+
+#         helper(0, &mut subset, digits.as_bytes(), &mapp, &mut ans);
+
+#         ans
+#     }
+# }
